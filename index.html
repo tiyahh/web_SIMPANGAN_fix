@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMPANGAN - Sistem Prediksi Kebutuhan Pangan Strategis</title>
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- ApexCharts CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+</head>
+
+<body>
+
+    <!-- SPLASH SCREEN -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-content">
+            <div class="splash-logo">SP</div>
+            <h1 class="splash-title">SIMPANGAN</h1>
+            <p class="splash-subtitle">Sistem Prediksi Kebutuhan Pangan Strategis</p>
+            <div class="splash-loader-bar">
+                <div class="splash-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN WRAPPER -->
+    <div id="login-screen" class="login-wrapper">
+        <div class="login-banner">
+            <div class="login-banner-content">
+                <span class="banner-pill"><i data-lucide="shield"></i> SISTEM PREDIKSI PANGAN</span>
+                <h1 class="banner-title">SIMPANGAN: Akurasi Prediksi &amp; Stabilitas Pasokan Pangan Daerah</h1>
+                <p class="banner-desc">Sistem Manajemen Informasi Terintegrasi untuk memproyeksikan kebutuhan komoditas
+                    pangan strategis yang akurat dan akuntabel di lingkungan Dinas Ketahanan Pangan/Pertanian.</p>
+            </div>
+        </div>
+        <div class="login-form-container">
+            <div class="login-form-content">
+                <div class="login-form-logo">
+                    <i data-lucide="building-2"></i>
+                </div>
+                <h2 class="form-title">Selamat Datang</h2>
+                <p class="form-subtitle">Silakan masuk menggunakan akun dinas resmi Anda untuk mengakses dashboard
+                    manajemen.</p>
+
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email Dinas</label>
+                        <div class="input-with-icon">
+                            <i data-lucide="at-sign" class="input-icon"></i>
+                            <input type="text" id="login-email" class="form-input" placeholder="nama@depok.go.id"
+                                required value="admin">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="label-group">
+                            <label for="login-password">Kata Sandi</label>
+                            <a href="#" class="forgot-link">Lupa Sandi?</a>
+                        </div>
+                        <div class="input-with-icon">
+                            <i data-lucide="lock" class="input-icon"></i>
+                            <input type="password" id="login-password" class="form-input" placeholder="••••••••"
+                                required value="admin123">
+                            <button type="button" id="toggle-password-btn" class="password-toggle-btn">
+                                <i data-lucide="eye" id="toggle-password-icon"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary submit-btn">MASUK SISTEM <i
+                            data-lucide="arrow-right"></i></button>
+                </form>
+
+                <div class="login-notice">
+                    <i data-lucide="info"></i>
+                    <p>Akses ini terbatas hanya untuk personil dan tim teknis berwenang Sistem SIMPANGAN Kota Depok.
+                        Semua aktivitas log dipantau.</p>
+                </div>
+            </div>
+
+            <div class="login-footer">
+                <div class="secure-access-label">SECURE ACCESS: SIMPANGAN KOTA DEPOK</div>
+                <div class="copyright-label">&copy; 2026 Pemerintah Kota Depok. Semua Hak Dilindungi.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP STRUCTURE -->
+    <div id="app-wrapper" class="app-container" style="display: none;">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">SP</div>
+                <div>
+                    <span class="sidebar-title">SIMPANGAN</span>
+                    <span class="sidebar-subtitle">Dinas Ketahanan Pangan</span>
+                </div>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li class="menu-section-label">Menu Utama</li>
+                <li class="sidebar-item active" data-page="dashboard">
+                    <a href="#"><i data-lucide="layout-dashboard"></i> Dashboard Executive</a>
+                </li>
+                <li class="sidebar-item" data-page="commodities">
+                    <a href="#"><i data-lucide="bar-chart-2"></i> Data Komoditas</a>
+                </li>
+                <li class="sidebar-item" data-page="monitoring">
+                    <a href="#"><i data-lucide="map-pin"></i> Monitoring Wilayah</a>
+                </li>
+                <li class="sidebar-item" data-page="reports">
+                    <a href="#"><i data-lucide="file-text"></i> Laporan PDF</a>
+                </li>
+
+                <li class="menu-section-label">Sistem</li>
+                <li class="sidebar-item" data-page="users">
+                    <a href="#"><i data-lucide="users"></i> Manajemen User</a>
+                </li>
+                <li class="sidebar-item" data-page="settings">
+                    <a href="#"><i data-lucide="settings"></i> Settings</a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar" id="header-avatar">KD</div>
+                    <div class="user-info">
+                        <h4 id="header-user-name"> Fathiyah Az Zahra</h4>
+                        <p id="header-user-role">Kepala Dinas</p>
+                    </div>
+                    <button class="btn-logout" id="logout-btn" title="Keluar">
+                        <i data-lucide="log-out"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="main-content">
+
+            <!-- TOP NAVBAR -->
+            <header class="top-navbar">
+                <div class="breadcrumb">
+                    <span>SIMPANGAN</span>
+                    <i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i>
+                    <span class="breadcrumb-active" id="current-page-breadcrumb">Dashboard Executive</span>
+                </div>
+
+                <div class="navbar-actions">
+                    <div class="current-date">
+                        <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+                        <span id="live-date">24 Juni 2026</span>
+                    </div>
+                    <button class="notif-btn" id="notif-trigger">
+                        <i data-lucide="bell"></i>
+                        <span class="notif-badge"></span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- ================= PAGE: DASHBOARD ================= -->
+            <div id="page-dashboard" class="page-container active">
+                <div class="page-header">
+                    <div class="page-title-group">
+                        <h2>Dashboard Executive</h2>
+                        <p>Analisis tren, status ketahanan pangan, dan ringkasan eksekutif wilayah.</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" onclick="window.print()">
+                            <i data-lucide="printer"></i> Cetak Cepat
+                        </button>
+                        <button class="btn btn-primary" onclick="switchPage('reports')">
+                            <i data-lucide="file-plus"></i> Buat Laporan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KPI Grid -->
+                <div class="dashboard-grid">
+                    <div class="kpi-card fsi">
+                        <div class="kpi-info">
+                            <h3>Food Security Index</h3>
+                            <div class="kpi-value" id="kpi-fsi">84.2</div>
+                            <span class="kpi-trend up"><i data-lucide="trending-up"></i> +1.4% Bulan Lalu</span>
+                        </div>
+                        <div class="kpi-icon-container">
+                            <i data-lucide="award"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-card stock">
+                        <div class="kpi-info">
+                            <h3>Status Stok Komposit</h3>
+                            <div class="kpi-value" id="kpi-stock">Aman</div>
+                            <span class="kpi-trend up"><i data-lucide="check-circle"></i> Buffer: 28 Hari</span>
+                        </div>
+                        <div class="kpi-icon-container">
+                            <i data-lucide="database"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-card risk">
+                        <div class="kpi-info">
+                            <h3>Wilayah Risiko Krisis</h3>
+                            <div class="kpi-value" id="kpi-risk">1/5</div>
+                            <span class="kpi-trend down"><i data-lucide="alert-triangle"></i> Wilayah Timur Siaga</span>
+                        </div>
+                        <div class="kpi-icon-container">
+                            <i data-lucide="shield-alert"></i>
+                        </div>
+                    </div>
+                    <div class="kpi-card inflation">
+                        <div class="kpi-info">
+                            <h3>Indeks Inflasi Pangan</h3>
+                            <div class="kpi-value" id="kpi-inflation">+0.32%</div>
+                            <span class="kpi-trend neutral"><i data-lucide="minus"></i> Stabil (Normal)</span>
+                        </div>
+                        <div class="kpi-icon-container">
+                            <i data-lucide="activity"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2: Map & Policy Recommendations -->
+                <div class="dashboard-row-two">
+                    <!-- Regional Distribution Map -->
+                    <div class="dashboard-card">
+                        <div class="card-header-group">
+                            <h3 class="card-title"><i data-lucide="map"></i> Peta Distribusi Pangan Wilayah</h3>
+                            <span class="badge info">Klik wilayah untuk detil</span>
+                        </div>
+                        <div class="map-container">
+                            <svg class="map-svg" viewBox="0 0 500 350">
+                                <!-- District SVG Paths (Mock Area Map) -->
+                                <path id="region-utara" class="map-region aman"
+                                    d="M 50,50 L 250,50 L 250,150 L 50,150 Z" />
+                                <path id="region-barat" class="map-region waspada"
+                                    d="M 50,150 L 200,150 L 200,300 L 50,300 Z" />
+                                <path id="region-pusat" class="map-region aman"
+                                    d="M 200,150 L 350,150 L 350,300 L 200,300 Z" />
+                                <path id="region-selatan" class="map-region waspada"
+                                    d="M 350,150 L 450,150 L 450,300 L 350,300 Z" />
+                                <path id="region-timur" class="map-region siaga"
+                                    d="M 250,50 L 450,50 L 450,150 L 250,150 Z" />
+
+                                <!-- Map Annotations (Labels) -->
+                                <text x="150" y="105" fill="#1e293b" font-weight="700" font-size="14"
+                                    text-anchor="middle">Wilayah Utara</text>
+                                <text x="125" y="230" fill="#1e293b" font-weight="700" font-size="14"
+                                    text-anchor="middle">Wilayah Barat</text>
+                                <text x="275" y="230" fill="#1e293b" font-weight="700" font-size="14"
+                                    text-anchor="middle">Wilayah Pusat</text>
+                                <text x="400" y="230" fill="#1e293b" font-weight="700" font-size="14"
+                                    text-anchor="middle">Wilayah Selatan</text>
+                                <text x="350" y="105" fill="#1e293b" font-weight="700" font-size="14"
+                                    text-anchor="middle">Wilayah Timur</text>
+                            </svg>
+                            <div class="map-tooltip" id="map-tooltip">Tooltips</div>
+                            <div class="map-legend">
+                                <div class="legend-item">
+                                    <div class="legend-color aman"></div> Aman (FSI > 80)
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color waspada"></div> Waspada (FSI 65-80)
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color siaga"></div> Siaga (FSI 50-64)
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color krisis"></div> Krisis (FSI < 50)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Executive Insights & Recommendations -->
+                        <div class="dashboard-card">
+                            <div class="card-header-group">
+                                <h3 class="card-title"><i data-lucide="file-heart"></i> Rekomendasi Kebijakan</h3>
+                                <div class="card-actions">
+                                    <span class="badge danger">Prioritas</span>
+                                </div>
+                            </div>
+                            <div class="policy-list" id="dashboard-policy-list">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Prediction Graph & Risk Matrix -->
+                    <div class="dashboard-row-equal">
+                        <!-- Forecast Supply vs Demand -->
+                        <div class="dashboard-card">
+                            <div class="card-header-group">
+                                <h3 class="card-title"><i data-lucide="trending-up"></i> Prediksi Kebutuhan vs Pasokan
+                                    (Agregat)</h3>
+                                <div class="card-actions">
+                                    <select class="form-select" id="forecast-commodity-select"
+                                        style="padding: 4px 8px; font-size: 12px; width: 140px;">
+                                        <option value="all">Semua Komoditas</option>
+                                        <option value="beras">Beras</option>
+                                        <option value="cabai">Cabai Merah</option>
+                                        <option value="bawang">Bawang Merah</option>
+                                        <option value="daging">Daging Sapi</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div id="aggregate-prediction-chart" style="min-height: 250px;"></div>
+                        </div>
+
+                        <!-- Risk Analysis & Automated Insights -->
+                        <div class="dashboard-card">
+                            <div class="card-header-group">
+                                <h3 class="card-title"><i data-lucide="brain"></i> Insight Otomatis & Analisis Risiko
+                                </h3>
+                            </div>
+
+                            <div style="display: grid; grid-template-rows: auto 1fr; gap: 16px; flex-grow: 1;">
+                                <!-- Risk matrix items -->
+                                <div class="risk-matrix">
+                                    <div class="risk-matrix-item danger">
+                                        <div class="risk-matrix-header">
+                                            <h5>Risiko Tinggi</h5>
+                                            <span class="risk-matrix-badge krisis">Kritis</span>
+                                        </div>
+                                        <div class="risk-commodity-list">
+                                            <div class="risk-commodity-row"><span>Cabai Merah</span><span
+                                                    class="val">Stok &lt; 5 Ton</span></div>
+                                            <div class="risk-commodity-row"><span>Bawang Merah</span><span
+                                                    class="val">Inflasi +15%</span></div>
+                                        </div>
+                                    </div>
+                                    <div class="risk-matrix-item warning">
+                                        <div class="risk-matrix-header">
+                                            <h5>Risiko Sedang</h5>
+                                            <span class="risk-matrix-badge waspada">Waspada</span>
+                                        </div>
+                                        <div class="risk-commodity-list">
+                                            <div class="risk-commodity-row"><span>Daging Sapi</span><span
+                                                    class="val">Pasokan Menurun</span></div>
+                                            <div class="risk-commodity-row"><span>Daging Ayam</span><span
+                                                    class="val">Distribusi Lambat</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Automatic Insights -->
+                                <div class="insights-list" id="dashboard-insights-list">
+                                    <!-- Populated by JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= PAGE: COMMODITIES ================= -->
+                <div id="page-commodities" class="page-container">
+                    <div class="page-header">
+                        <div class="page-title-group">
+                            <h2>Data Komoditas Pangan</h2>
+                            <p>Manajemen stok, ambang batas cadangan, dan model prediksi 3 bulan ke depan.</p>
+                        </div>
+                        <div class="header-actions">
+                            <button class="btn btn-primary" id="add-commodity-btn">
+                                <i data-lucide="plus"></i> Tambah Komoditas
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-row-two">
+                        <!-- Commodity Table -->
+                        <div class="dashboard-card">
+                            <div class="card-header-group">
+                                <h3 class="card-title"><i data-lucide="list"></i> Daftar Komoditas Utama</h3>
+                                <span class="badge info" id="commodity-count">4 Komoditas</span>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="custom-table" id="commodity-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Nama Komoditas</th>
+                                            <th>Stok Saat Ini</th>
+                                            <th>Kebutuhan Bulanan</th>
+                                            <th>Ambang Batas Keamanan</th>
+                                            <th>Status Stok</th>
+                                            <th>Prediksi Tren</th>
+                                            <th style="width: 100px;">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Populated by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Single Commodity Prediction Card -->
+                        <div class="dashboard-card">
+                            <div class="card-header-group">
+                                <h3 class="card-title" id="commodity-predict-title"><i data-lucide="trending-up"></i>
+                                    Prediksi Beras</h3>
+                                <span class="badge success" id="commodity-predict-status">Normal</span>
+                            </div>
+                            <div
+                                style="flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;">
+                                <div id="single-commodity-chart" style="min-height: 220px; margin-bottom: 16px;"></div>
+                                <div class="kpi-info"
+                                    style="border-top: 1px solid var(--color-border); padding-top: 16px;">
+                                    <strong>Rekomendasi Prediktif:</strong>
+                                    <p id="commodity-predict-recommendation"
+                                        style="font-size: 13px; color: var(--color-text-muted); margin-top: 6px; line-height: 1.5;">
+                                        Stok beras dalam 3 bulan ke depan diprediksi aman. Tetap lakukan monitoring
+                                        distribusi rutin ke daerah Wilayah Timur.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= PAGE: MONITORING ================= -->
+                <div id="page-monitoring" class="page-container">
+                    <div class="page-header">
+                        <div class="page-title-group">
+                            <h2>Monitoring Pasokan Wilayah</h2>
+                            <p>Pemantauan neraca ketahanan pangan dan tingkat kerawanan per sub-wilayah.</p>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-row-three" style="grid-template-columns: 1fr 1fr 1fr; margin-bottom: 24px;">
+                        <div class="dashboard-card" style="padding: 20px;">
+                            <h4 style="font-size: 14px; color: var(--color-text-muted); font-weight: 500;">FSI TERTINGGI
+                            </h4>
+                            <div style="font-size: 24px; font-weight: 800; margin: 10px 0;" id="fsi-max-region">Wilayah
+                                Utara (88.5)</div>
+                            <span class="badge success">Sangat Mandiri</span>
+                        </div>
+                        <div class="dashboard-card" style="padding: 20px;">
+                            <h4 style="font-size: 14px; color: var(--color-text-muted); font-weight: 500;">FSI TERENDAH
+                            </h4>
+                            <div style="font-size: 24px; font-weight: 800; margin: 10px 0;" id="fsi-min-region">Wilayah
+                                Timur (61.2)</div>
+                            <span class="badge warning">Kerawanan Sedang</span>
+                        </div>
+                        <div class="dashboard-card" style="padding: 20px;">
+                            <h4 style="font-size: 14px; color: var(--color-text-muted); font-weight: 500;">KOMODITAS
+                                SEKTOR KRITIS</h4>
+                            <div style="font-size: 24px; font-weight: 800; margin: 10px 0;" id="critical-comm-name">
+                                Cabai Merah</div>
+                            <span class="badge danger">Defisit Pasokan</span>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Region Cards -->
+                    <div class="district-grid" id="region-cards-container">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <!-- Peta Distribusi & Kerawanan Wilayah -->
+                    <div class="dashboard-card" style="margin-top: 24px;">
+                        <div class="card-header-group">
+                            <h3 class="card-title"><i data-lucide="map"></i> Peta Distribusi &amp; Kerawanan Ketahanan
+                                Pangan Wilayah</h3>
+                        </div>
+                        <p
+                            style="font-size: 13px; color: var(--color-text-muted); margin-bottom: 20px; line-height: 1.6;">
+                            Analisis kerawanan berdasarkan indeks ketahanan pangan (FSI) masing-masing wilayah untuk
+                            melihat klasifikasi status kerawanan secara detail. Klik wilayah pada peta untuk menampilkan
+                            analisis mendalam.
+                        </p>
+                        <div class="map-container monitoring-map-container">
+                            <svg class="map-svg" viewBox="0 0 600 400" id="interactive-monitoring-map">
+                                <!-- District SVG Paths with organic layouts -->
+                                <path id="mon-region-barat" class="map-region waspada"
+                                    d="M 80,120 L 220,70 L 240,180 L 160,250 Z" />
+                                <path id="mon-region-utara" class="map-region aman"
+                                    d="M 220,70 L 370,60 L 390,160 L 240,180 Z" />
+                                <path id="mon-region-timur" class="map-region siaga"
+                                    d="M 370,60 L 470,90 L 450,210 L 390,160 Z" />
+                                <path id="mon-region-pusat" class="map-region aman"
+                                    d="M 240,180 L 390,160 L 350,240 L 270,260 Z" />
+                                <path id="mon-region-selatan" class="map-region waspada"
+                                    d="M 350,240 L 390,160 L 450,210 L 460,290 L 330,310 Z" />
+
+                                <!-- Map Annotations (Labels) -->
+                                <text x="170" y="165" fill="#1e293b" font-weight="700" font-size="12"
+                                    text-anchor="middle" pointer-events="none">Wilayah Barat</text>
+                                <text x="305" y="125" fill="#1e293b" font-weight="700" font-size="12"
+                                    text-anchor="middle" pointer-events="none">Wilayah Utara</text>
+                                <text x="420" y="140" fill="#1e293b" font-weight="700" font-size="12"
+                                    text-anchor="middle" pointer-events="none">Wilayah Timur</text>
+                                <text x="310" y="220" fill="#1e293b" font-weight="700" font-size="12"
+                                    text-anchor="middle" pointer-events="none">Wilayah Pusat</text>
+                                <text x="390" y="250" fill="#1e293b" font-weight="700" font-size="12"
+                                    text-anchor="middle" pointer-events="none">Wilayah Selatan</text>
+                            </svg>
+                            <div class="map-tooltip" id="monitoring-map-tooltip">Tooltips</div>
+                            <div class="map-legend">
+                                <div class="legend-item">
+                                    <div class="legend-color surplus-color"></div> Surplus Pasokan (FSI &gt; 80.0)
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color waspada-color"></div> Waspada Pasokan (FSI 65.0 - 80.0)
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color rentan-color"></div> Rentan Pangan (FSI &lt; 65.0)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= PAGE: REPORTS ================= -->
+                <div id="page-reports" class="page-container">
+                    <div class="page-header">
+                        <div class="page-title-group">
+                            <h2>Laporan PDF</h2>
+                            <p>Kompilasi data berkala dan hasil proyeksi kebutuhan pangan untuk pimpinan.</p>
+                        </div>
+                    </div>
+
+                    <div class="report-customizer">
+                        <!-- Configuration Form -->
+                        <div class="dashboard-card">
+                            <div class="card-header-group">
+                                <h3 class="card-title"><i data-lucide="sliders"></i> Filter Dokumen</h3>
+                            </div>
+                            <form id="report-filter-form"
+                                style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                <div class="form-group" style="grid-column: span 2;">
+                                    <label for="rep-title">Judul Laporan</label>
+                                    <input type="text" id="rep-title" class="form-input"
+                                        value="Laporan Ketersediaan Pangan Strategis Bulanan">
+                                </div>
+                                <div class="form-group">
+                                    <label for="rep-date-start">Tanggal Mulai</label>
+                                    <input type="date" id="rep-date-start" class="form-input" value="2026-06-01">
+                                </div>
+                                <div class="form-group">
+                                    <label for="rep-date-end">Tanggal Selesai</label>
+                                    <input type="date" id="rep-date-end" class="form-input" value="2026-06-30">
+                                </div>
+                                <div class="form-group">
+                                    <label for="rep-signer">Nama Penandatangan</label>
+                                    <input type="text" id="rep-signer" class="form-input" value="Fathiyah Az Zahra">
+                                </div>
+                                <div class="form-group">
+                                    <label for="rep-nip">NIP Penandatangan</label>
+                                    <input type="text" id="rep-nip" class="form-input" value="19680512 199303 1 005">
+                                </div>
+
+                                <div class="form-group"
+                                    style="grid-column: span 2; margin-top: 12px; border-top: 1px solid var(--color-border); padding-top: 16px;">
+                                    <button type="button" id="update-report-preview-btn" class="btn btn-secondary"
+                                        style="width: 100%; justify-content: center;">
+                                        <i data-lucide="refresh-cw"></i> Perbarui Pratinjau
+                                    </button>
+                                    <button type="button" id="print-report-btn" class="btn btn-primary"
+                                        style="width: 100%; justify-content: center; margin-top: 10px;">
+                                        <i data-lucide="download"></i> Cetak / Simpan PDF
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Report Document Preview -->
+                        <div class="report-preview-container">
+                            <div class="printable-report" id="report-template">
+                                <div class="report-header">
+                                    <div class="report-logo">SP</div>
+                                    <div class="report-title-block">
+                                        <h1 id="rep-out-title">LAPORAN KETERSEDIAAN PANGAN STRATEGIS BULANAN</h1>
+                                        <p>DINAS KETAHANAN PANGAN PROVINSI • Jl. Jenderal Sudirman No. 122</p>
+                                    </div>
+                                </div>
+
+                                <div class="report-metadata">
+                                    <div class="report-meta-item">
+                                        <strong>Periode Laporan</strong>
+                                        <span id="rep-out-period">01 Juni 2026 s/d 30 Juni 2026</span>
+                                    </div>
+                                    <div class="report-meta-item">
+                                        <strong>Penilai Sistem</strong>
+                                        <span id="rep-out-fsi">Food Security Index: 84.2</span>
+                                    </div>
+                                    <div class="report-meta-item">
+                                        <strong>Status Logistik</strong>
+                                        <span id="rep-out-status">Composite Stock: Aman</span>
+                                    </div>
+                                </div>
+
+                                <div class="report-section-title">1. Ringkasan Eksekutif</div>
+                                <p class="report-summary-text" id="rep-out-summary">
+                                    Ketersediaan pangan strategis sepanjang periode Juni 2026 berada pada kategori Aman
+                                    dengan Indeks Kerawanan Pangan global di angka 84.2. Model peramalan menunjukkan
+                                    potensi defisit tipis komoditas Cabai Merah di Wilayah Timur dan Wilayah Barat
+                                    menjelang pertengahan bulan depan. Disarankan intervensi distribusi pasokan gabungan
+                                    untuk menjaga harga tetap stabil di pasar lokal.
+                                </p>
+
+                                <div class="report-section-title">2. Ketersediaan Pangan Utama</div>
+                                <div class="table-responsive">
+                                    <table class="custom-table" style="font-size: 11px;" id="report-commodity-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Komoditas</th>
+                                                <th>Stok (Ton)</th>
+                                                <th>Kebutuhan (Ton)</th>
+                                                <th>Ambang Keamanan</th>
+                                                <th>Indeks Risiko</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- Populated dynamically -->
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div class="report-signature-block">
+                                    <div class="signature-wrap">
+                                        <span>Kepala Dinas Ketahanan Pangan</span>
+                                        <div class="signature-line" id="rep-out-signer">Fathiyah Az Zahra</div>
+                                        <span style="font-size: 10px; color: var(--color-text-muted);"
+                                            id="rep-out-nip">NIP. 19680512 199303 1 005</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= PAGE: USERS ================= -->
+                <div id="page-users" class="page-container">
+                    <div class="page-header">
+                        <div class="page-title-group">
+                            <h2>Manajemen User</h2>
+                            <p>Kelola hak akses dan perizinan sistem untuk petugas lapangan dan pimpinan dinas.</p>
+                        </div>
+                        <div class="header-actions">
+                            <button class="btn btn-primary" id="add-user-btn">
+                                <i data-lucide="user-plus"></i> Tambah Pengguna
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-header-group">
+                            <h3 class="card-title"><i data-lucide="shield"></i> Akun Pengguna Terdaftar</h3>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="custom-table" id="users-table">
+                                <thead>
+                                    <tr>
+                                        <th>Nama Pengguna</th>
+                                        <th>Email</th>
+                                        <th>Peran (Role)</th>
+                                        <th>Status Hak Akses</th>
+                                        <th>Aktivitas Terakhir</th>
+                                        <th style="width: 100px;">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= PAGE: SETTINGS ================= -->
+                <div id="page-settings" class="page-container">
+                    <div class="page-header">
+                        <div class="page-title-group">
+                            <h2>Pengaturan Sistem</h2>
+                            <p>Konfigurasi parameter prediksi, threshold status stok, dan preferensi umum.</p>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-header-group">
+                            <h3 class="card-title"><i data-lucide="settings"></i> Konfigurasi SIMPANGAN</h3>
+                        </div>
+
+                        <form id="settings-form" class="settings-grid">
+                            <div>
+                                <h4 class="settings-section-title">Nilai Threshold Keamanan</h4>
+                                <div class="form-group">
+                                    <label for="set-buffer-days">Cadangan Pangan Minimum (Hari Stok)</label>
+                                    <input type="number" id="set-buffer-days" class="form-input" value="25">
+                                </div>
+                                <div class="form-group">
+                                    <label for="set-fsi-warning">Batas Alert FSI (Food Security Index)</label>
+                                    <input type="number" id="set-fsi-warning" class="form-input" value="70">
+                                </div>
+                                <div class="form-group">
+                                    <label for="set-inflation-alert">Batas Inflasi Bulanan Maksimum (%)</label>
+                                    <input type="number" id="set-inflation-alert" class="form-input" step="0.1"
+                                        value="2.5">
+                                </div>
+                            </div>
+
+                            <div>
+                                <h4 class="settings-section-title">Metode Prediksi & API</h4>
+                                <div class="form-group">
+                                    <label for="set-forecast-method">Algoritma Peramalan</label>
+                                    <select id="set-forecast-method" class="form-select">
+                                        <option value="arima">ARIMA (Auto-Regressive Integrated Moving Average)</option>
+                                        <option value="lstm">LSTM Neural Network Model (Meningkat)</option>
+                                        <option value="es">Exponential Smoothing (Sederhana)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="set-auto-recommend">Rekomendasi Kebijakan Otomatis</label>
+                                    <select id="set-auto-recommend" class="form-select">
+                                        <option value="on">Aktif (Gunakan Rekomendasi Berbasis Aturan)</option>
+                                        <option value="off">Nonaktif (Hanya Manual)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group"
+                                    style="margin-top: 36px; display: flex; justify-content: flex-end; gap: 12px;">
+                                    <button type="reset" class="btn btn-secondary">Batalkan</button>
+                                    <button type="submit" class="btn btn-primary">Simpan Konfigurasi</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+        </main>
+    </div>
+
+    <!-- ================= MODAL: ADD / EDIT COMMODITY ================= -->
+    <div class="modal-overlay" id="commodity-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="commodity-modal-title">Tambah Komoditas Baru</h3>
+                <button class="modal-close" onclick="closeModal('commodity-modal')">&times;</button>
+            </div>
+            <form id="commodity-form">
+                <input type="hidden" id="comm-id">
+                <div class="form-group">
+                    <label for="comm-name">Nama Komoditas</label>
+                    <input type="text" id="comm-name" class="form-input" required placeholder="Contoh: Beras Premium">
+                </div>
+                <div class="form-group">
+                    <label for="comm-stock">Stok Saat Ini (Ton)</label>
+                    <input type="number" id="comm-stock" class="form-input" required min="0">
+                </div>
+                <div class="form-group">
+                    <label for="comm-demand">Kebutuhan Bulanan (Ton)</label>
+                    <input type="number" id="comm-demand" class="form-input" required min="0">
+                </div>
+                <div class="form-group">
+                    <label for="comm-buffer">Ambang Batas Keamanan (Ton)</label>
+                    <input type="number" id="comm-buffer" class="form-input" required min="0">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary"
+                        onclick="closeModal('commodity-modal')">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: ADD / EDIT USER ================= -->
+    <div class="modal-overlay" id="user-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="user-modal-title">Tambah Pengguna Baru</h3>
+                <button class="modal-close" onclick="closeModal('user-modal')">&times;</button>
+            </div>
+            <form id="user-form">
+                <input type="hidden" id="user-id">
+                <div class="form-group">
+                    <label for="user-name">Nama Lengkap</label>
+                    <input type="text" id="user-name" class="form-input" required placeholder="Contoh: Budi Santoso">
+                </div>
+                <div class="form-group">
+                    <label for="user-email">Alamat Email</label>
+                    <input type="email" id="user-email" class="form-input" required
+                        placeholder="Contoh: budi@mail.go.id">
+                </div>
+                <div class="form-group">
+                    <label for="user-role">Peran (Role)</label>
+                    <select id="user-role" class="form-select">
+                        <option value="Kepala Dinas">Kepala Dinas</option>
+                        <option value="Admin Sistem">Admin Sistem</option>
+                        <option value="Petugas Lapangan">Petugas Lapangan</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="user-status">Status Hak Akses</label>
+                    <select id="user-status" class="form-select">
+                        <option value="Aktif">Aktif</option>
+                        <option value="Nonaktif">Nonaktif</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('user-modal')">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: REGIONAL DETAIL ANALYSIS ================= -->
+    <div class="modal-overlay" id="region-detail-modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 id="region-detail-modal-title">Analisis Regional: Wilayah Barat</h3>
+                <button class="modal-close" onclick="closeModal('region-detail-modal')">&times;</button>
+            </div>
+
+            <div class="modal-body-content">
+                <div class="region-detail-summary-grid">
+                    <div class="status-box">
+                        <div class="status-box-label">STATUS SUPLAI</div>
+                        <div class="status-box-value" id="region-detail-supply-status">AMAN TERKENDALI</div>
+                    </div>
+                    <div class="status-box">
+                        <div class="status-box-label">FOOD SECURITY INDEX (FSI)</div>
+                        <div class="status-box-value fsi-score" id="region-detail-fsi">76.5</div>
+                    </div>
+                </div>
+
+                <div class="region-detail-table-section">
+                    <h4>Volume Stok vs Kebutuhan Komoditas</h4>
+                    <div class="table-responsive">
+                        <table class="custom-table detail-table" id="region-detail-table">
+                            <thead>
+                                <tr>
+                                    <th>KOMODITAS</th>
+                                    <th>STOK AKTUAL</th>
+                                    <th>KEBUTUHAN PREDIKSI</th>
+                                    <th>STATUS KELAYAKAN</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Populated dynamically by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions" style="margin-top: 24px;">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('region-detail-modal')"
+                    style="padding: 10px 24px;">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ALERT POPUP SYSTEM -->
+    <div class="alert-popup" id="system-alert">
+        <div class="alert-popup-icon"><i data-lucide="info"></i></div>
+        <div class="alert-popup-message" id="system-alert-message">Notifikasi Berhasil</div>
+    </div>
+
+    <!-- Main JavaScript Logic -->
+    <script src="app.js"></script>
+</body>
+
+</html>
